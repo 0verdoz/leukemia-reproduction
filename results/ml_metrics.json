@@ -1,0 +1,667 @@
+{
+  "data": {
+    "file": "merged.csv (ICGC ALL-US, via the authors' repo)",
+    "rows": 1267,
+    "target": "tumour_confirmed (column 18)",
+    "target_ones": 729,
+    "target_zeros": 538,
+    "missing_values": 0
+  },
+  "protocols": {
+    "P1_paper_stated_smote_then_split": {
+      "description": "SMOTE applied to the FULL dataset, then an 85/15 split -- the order Section 3.2 of the paper describes. LEAKY: synthetic test points are interpolations of training points, and feature selection was fit on the full data. The paper's claimed sizes (1690 total, 1436 train) do not reproduce: honest SMOTE gives 1458 total. Naive Bayes ran on a MinMax-scaled variant of the same protocol (it needs non-negative inputs).",
+      "train_size": 1239,
+      "test_size": 219,
+      "smote_on_train": false,
+      "smote_before_split": true,
+      "feature_selection": true,
+      "selected_features": [
+        "donor_vital_status",
+        "donor_age_at_diagnosis",
+        "donor_age_at_enrollment",
+        "donor_age_at_last_followup",
+        "specimen_donor_treatment_type",
+        "specimen_donor_treatment_type_other",
+        "specimen_processing",
+        "specimen_processing_other",
+        "specimen_storage"
+      ],
+      "majority_baseline_test_accuracy": 0.5205,
+      "models": {
+        "logistic_regression": {
+          "n_test": 219,
+          "accuracy": 0.9635,
+          "precision_0": 0.9292,
+          "recall_0": 1.0,
+          "f1_0": 0.9633,
+          "precision_1": 1.0,
+          "recall_1": 0.9298,
+          "f1_1": 0.9636,
+          "f1_macro": 0.9635,
+          "roc_auc": 0.9911,
+          "confusion_matrix": [
+            [
+              105,
+              0
+            ],
+            [
+              8,
+              106
+            ]
+          ]
+        },
+        "decision_tree": {
+          "n_test": 219,
+          "accuracy": 0.9543,
+          "precision_0": 0.9439,
+          "recall_0": 0.9619,
+          "f1_0": 0.9528,
+          "precision_1": 0.9643,
+          "recall_1": 0.9474,
+          "f1_1": 0.9558,
+          "f1_macro": 0.9543,
+          "roc_auc": 0.9545,
+          "confusion_matrix": [
+            [
+              101,
+              4
+            ],
+            [
+              6,
+              108
+            ]
+          ]
+        },
+        "gradient_boosting": {
+          "n_test": 219,
+          "accuracy": 0.9635,
+          "precision_0": 0.9292,
+          "recall_0": 1.0,
+          "f1_0": 0.9633,
+          "precision_1": 1.0,
+          "recall_1": 0.9298,
+          "f1_1": 0.9636,
+          "f1_macro": 0.9635,
+          "roc_auc": 0.9924,
+          "confusion_matrix": [
+            [
+              105,
+              0
+            ],
+            [
+              8,
+              106
+            ]
+          ]
+        },
+        "random_forest": {
+          "n_test": 219,
+          "accuracy": 0.9589,
+          "precision_0": 0.9444,
+          "recall_0": 0.9714,
+          "f1_0": 0.9577,
+          "precision_1": 0.973,
+          "recall_1": 0.9474,
+          "f1_1": 0.96,
+          "f1_macro": 0.9589,
+          "roc_auc": 0.9928,
+          "confusion_matrix": [
+            [
+              102,
+              3
+            ],
+            [
+              6,
+              108
+            ]
+          ]
+        },
+        "naive_bayes": {
+          "n_test": 219,
+          "accuracy": 0.9589,
+          "precision_0": 0.9211,
+          "recall_0": 1.0,
+          "f1_0": 0.9589,
+          "precision_1": 1.0,
+          "recall_1": 0.9211,
+          "f1_1": 0.9589,
+          "f1_macro": 0.9589,
+          "roc_auc": 0.9442,
+          "confusion_matrix": [
+            [
+              105,
+              0
+            ],
+            [
+              9,
+              105
+            ]
+          ]
+        }
+      }
+    },
+    "P2_code_order_split_then_smote": {
+      "description": "split 80/20 first, SMOTE on TRAIN only (what ML.py does)",
+      "train_size": 1013,
+      "test_size": 254,
+      "train_ones": 573,
+      "train_zeros": 440,
+      "test_ones": 156,
+      "test_zeros": 98,
+      "smote_on_train": true,
+      "feature_selection": true,
+      "selected_features": [
+        "donor_vital_status",
+        "donor_age_at_diagnosis",
+        "donor_age_at_enrollment",
+        "donor_age_at_last_followup",
+        "specimen_donor_treatment_type",
+        "specimen_donor_treatment_type_other",
+        "specimen_processing",
+        "specimen_processing_other",
+        "specimen_storage"
+      ],
+      "majority_baseline_test_accuracy": 0.6142,
+      "models": {
+        "logistic_regression": {
+          "n_test": 254,
+          "accuracy": 0.9724,
+          "precision_0": 0.9333,
+          "recall_0": 1.0,
+          "f1_0": 0.9655,
+          "precision_1": 1.0,
+          "recall_1": 0.9551,
+          "f1_1": 0.977,
+          "f1_macro": 0.9713,
+          "roc_auc": 0.9937,
+          "confusion_matrix": [
+            [
+              98,
+              0
+            ],
+            [
+              7,
+              149
+            ]
+          ]
+        },
+        "decision_tree": {
+          "n_test": 254,
+          "accuracy": 0.9567,
+          "precision_0": 0.9677,
+          "recall_0": 0.9184,
+          "f1_0": 0.9424,
+          "precision_1": 0.9503,
+          "recall_1": 0.9808,
+          "f1_1": 0.9653,
+          "f1_macro": 0.9539,
+          "roc_auc": 0.9815,
+          "confusion_matrix": [
+            [
+              90,
+              8
+            ],
+            [
+              3,
+              153
+            ]
+          ]
+        },
+        "gradient_boosting": {
+          "n_test": 254,
+          "accuracy": 0.9724,
+          "precision_0": 0.9333,
+          "recall_0": 1.0,
+          "f1_0": 0.9655,
+          "precision_1": 1.0,
+          "recall_1": 0.9551,
+          "f1_1": 0.977,
+          "f1_macro": 0.9713,
+          "roc_auc": 0.9939,
+          "confusion_matrix": [
+            [
+              98,
+              0
+            ],
+            [
+              7,
+              149
+            ]
+          ]
+        },
+        "random_forest": {
+          "n_test": 254,
+          "accuracy": 0.9567,
+          "precision_0": 0.9394,
+          "recall_0": 0.949,
+          "f1_0": 0.9442,
+          "precision_1": 0.9677,
+          "recall_1": 0.9615,
+          "f1_1": 0.9646,
+          "f1_macro": 0.9544,
+          "roc_auc": 0.9957,
+          "confusion_matrix": [
+            [
+              93,
+              5
+            ],
+            [
+              6,
+              150
+            ]
+          ]
+        },
+        "naive_bayes": {
+          "n_test": 254,
+          "accuracy": 0.9606,
+          "precision_0": 0.9074,
+          "recall_0": 1.0,
+          "f1_0": 0.9515,
+          "precision_1": 1.0,
+          "recall_1": 0.9359,
+          "f1_1": 0.9669,
+          "f1_macro": 0.9592,
+          "roc_auc": 0.9621,
+          "confusion_matrix": [
+            [
+              98,
+              0
+            ],
+            [
+              10,
+              146
+            ]
+          ]
+        }
+      }
+    },
+    "P2b_code_order_all_features": {
+      "description": "split 80/20, SMOTE on TRAIN only, all 17 features (no selection -- what the code effectively used)",
+      "train_size": 1013,
+      "test_size": 254,
+      "train_ones": 573,
+      "train_zeros": 440,
+      "test_ones": 156,
+      "test_zeros": 98,
+      "smote_on_train": true,
+      "feature_selection": false,
+      "selected_features": null,
+      "majority_baseline_test_accuracy": 0.6142,
+      "models": {
+        "logistic_regression": {
+          "n_test": 254,
+          "accuracy": 0.9764,
+          "precision_0": 0.96,
+          "recall_0": 0.9796,
+          "f1_0": 0.9697,
+          "precision_1": 0.987,
+          "recall_1": 0.9744,
+          "f1_1": 0.9806,
+          "f1_macro": 0.9752,
+          "roc_auc": 0.998,
+          "confusion_matrix": [
+            [
+              96,
+              2
+            ],
+            [
+              4,
+              152
+            ]
+          ]
+        },
+        "decision_tree": {
+          "n_test": 254,
+          "accuracy": 0.9646,
+          "precision_0": 0.9588,
+          "recall_0": 0.949,
+          "f1_0": 0.9538,
+          "precision_1": 0.9682,
+          "recall_1": 0.9744,
+          "f1_1": 0.9712,
+          "f1_macro": 0.9625,
+          "roc_auc": 0.9617,
+          "confusion_matrix": [
+            [
+              93,
+              5
+            ],
+            [
+              4,
+              152
+            ]
+          ]
+        },
+        "gradient_boosting": {
+          "n_test": 254,
+          "accuracy": 0.9685,
+          "precision_0": 0.9592,
+          "recall_0": 0.9592,
+          "f1_0": 0.9592,
+          "precision_1": 0.9744,
+          "recall_1": 0.9744,
+          "f1_1": 0.9744,
+          "f1_macro": 0.9668,
+          "roc_auc": 0.9972,
+          "confusion_matrix": [
+            [
+              94,
+              4
+            ],
+            [
+              4,
+              152
+            ]
+          ]
+        },
+        "random_forest": {
+          "n_test": 254,
+          "accuracy": 0.9606,
+          "precision_0": 0.94,
+          "recall_0": 0.9592,
+          "f1_0": 0.9495,
+          "precision_1": 0.974,
+          "recall_1": 0.9615,
+          "f1_1": 0.9677,
+          "f1_macro": 0.9586,
+          "roc_auc": 0.9976,
+          "confusion_matrix": [
+            [
+              94,
+              4
+            ],
+            [
+              6,
+              150
+            ]
+          ]
+        },
+        "naive_bayes": {
+          "n_test": 254,
+          "accuracy": 0.9567,
+          "precision_0": 0.978,
+          "recall_0": 0.9082,
+          "f1_0": 0.9418,
+          "precision_1": 0.9448,
+          "recall_1": 0.9872,
+          "f1_1": 0.9655,
+          "f1_macro": 0.9537,
+          "roc_auc": 0.9969,
+          "confusion_matrix": [
+            [
+              89,
+              9
+            ],
+            [
+              2,
+              154
+            ]
+          ]
+        }
+      }
+    },
+    "P3_clean_stratified_no_smote": {
+      "description": "CLEAN: stratified 80/20, no SMOTE, class_weight balanced",
+      "train_size": 1013,
+      "test_size": 254,
+      "train_ones": 583,
+      "train_zeros": 430,
+      "test_ones": 146,
+      "test_zeros": 108,
+      "smote_on_train": false,
+      "feature_selection": true,
+      "selected_features": [
+        "donor_vital_status",
+        "donor_age_at_diagnosis",
+        "donor_age_at_enrollment",
+        "donor_age_at_last_followup",
+        "donor_relapse_interval",
+        "donor_survival_time",
+        "donor_interval_of_last_followup",
+        "specimen_donor_treatment_type",
+        "specimen_donor_treatment_type_other",
+        "specimen_processing",
+        "specimen_processing_other",
+        "specimen_storage"
+      ],
+      "majority_baseline_test_accuracy": 0.5748,
+      "models": {
+        "logistic_regression": {
+          "n_test": 254,
+          "accuracy": 0.9764,
+          "precision_0": 0.9474,
+          "recall_0": 1.0,
+          "f1_0": 0.973,
+          "precision_1": 1.0,
+          "recall_1": 0.9589,
+          "f1_1": 0.979,
+          "f1_macro": 0.976,
+          "roc_auc": 0.9964,
+          "confusion_matrix": [
+            [
+              108,
+              0
+            ],
+            [
+              6,
+              140
+            ]
+          ]
+        },
+        "decision_tree": {
+          "n_test": 254,
+          "accuracy": 0.9646,
+          "precision_0": 0.9541,
+          "recall_0": 0.963,
+          "f1_0": 0.9585,
+          "precision_1": 0.9724,
+          "recall_1": 0.9658,
+          "f1_1": 0.9691,
+          "f1_macro": 0.9638,
+          "roc_auc": 0.9644,
+          "confusion_matrix": [
+            [
+              104,
+              4
+            ],
+            [
+              5,
+              141
+            ]
+          ]
+        },
+        "gradient_boosting": {
+          "n_test": 254,
+          "accuracy": 0.9724,
+          "precision_0": 0.9469,
+          "recall_0": 0.9907,
+          "f1_0": 0.9683,
+          "precision_1": 0.9929,
+          "recall_1": 0.9589,
+          "f1_1": 0.9756,
+          "f1_macro": 0.972,
+          "roc_auc": 0.9956,
+          "confusion_matrix": [
+            [
+              107,
+              1
+            ],
+            [
+              6,
+              140
+            ]
+          ]
+        },
+        "random_forest": {
+          "n_test": 254,
+          "accuracy": 0.9803,
+          "precision_0": 0.9558,
+          "recall_0": 1.0,
+          "f1_0": 0.9774,
+          "precision_1": 1.0,
+          "recall_1": 0.9658,
+          "f1_1": 0.9826,
+          "f1_macro": 0.98,
+          "roc_auc": 0.9951,
+          "confusion_matrix": [
+            [
+              108,
+              0
+            ],
+            [
+              5,
+              141
+            ]
+          ]
+        },
+        "naive_bayes": {
+          "n_test": 254,
+          "accuracy": 0.9528,
+          "precision_0": 0.9,
+          "recall_0": 1.0,
+          "f1_0": 0.9474,
+          "precision_1": 1.0,
+          "recall_1": 0.9178,
+          "f1_1": 0.9571,
+          "f1_macro": 0.9523,
+          "roc_auc": 0.9484,
+          "confusion_matrix": [
+            [
+              108,
+              0
+            ],
+            [
+              12,
+              134
+            ]
+          ]
+        }
+      }
+    },
+    "P3b_clean_all_features": {
+      "description": "CLEAN: stratified 80/20, no SMOTE, balanced weights, all 17 features",
+      "train_size": 1013,
+      "test_size": 254,
+      "train_ones": 583,
+      "train_zeros": 430,
+      "test_ones": 146,
+      "test_zeros": 108,
+      "smote_on_train": false,
+      "feature_selection": false,
+      "selected_features": null,
+      "majority_baseline_test_accuracy": 0.5748,
+      "models": {
+        "logistic_regression": {
+          "n_test": 254,
+          "accuracy": 0.9803,
+          "precision_0": 0.964,
+          "recall_0": 0.9907,
+          "f1_0": 0.9772,
+          "precision_1": 0.993,
+          "recall_1": 0.9726,
+          "f1_1": 0.9827,
+          "f1_macro": 0.9799,
+          "roc_auc": 0.9994,
+          "confusion_matrix": [
+            [
+              107,
+              1
+            ],
+            [
+              4,
+              142
+            ]
+          ]
+        },
+        "decision_tree": {
+          "n_test": 254,
+          "accuracy": 0.9921,
+          "precision_0": 0.9907,
+          "recall_0": 0.9907,
+          "f1_0": 0.9907,
+          "precision_1": 0.9932,
+          "recall_1": 0.9932,
+          "f1_1": 0.9932,
+          "f1_macro": 0.9919,
+          "roc_auc": 0.9919,
+          "confusion_matrix": [
+            [
+              107,
+              1
+            ],
+            [
+              1,
+              145
+            ]
+          ]
+        },
+        "gradient_boosting": {
+          "n_test": 254,
+          "accuracy": 0.9843,
+          "precision_0": 0.9727,
+          "recall_0": 0.9907,
+          "f1_0": 0.9817,
+          "precision_1": 0.9931,
+          "recall_1": 0.9795,
+          "f1_1": 0.9862,
+          "f1_macro": 0.9839,
+          "roc_auc": 0.9993,
+          "confusion_matrix": [
+            [
+              107,
+              1
+            ],
+            [
+              3,
+              143
+            ]
+          ]
+        },
+        "random_forest": {
+          "n_test": 254,
+          "accuracy": 0.9843,
+          "precision_0": 0.9727,
+          "recall_0": 0.9907,
+          "f1_0": 0.9817,
+          "precision_1": 0.9931,
+          "recall_1": 0.9795,
+          "f1_1": 0.9862,
+          "f1_macro": 0.9839,
+          "roc_auc": 0.9993,
+          "confusion_matrix": [
+            [
+              107,
+              1
+            ],
+            [
+              3,
+              143
+            ]
+          ]
+        },
+        "naive_bayes": {
+          "n_test": 254,
+          "accuracy": 0.9567,
+          "precision_0": 0.9292,
+          "recall_0": 0.9722,
+          "f1_0": 0.9502,
+          "precision_1": 0.9787,
+          "recall_1": 0.9452,
+          "f1_1": 0.9617,
+          "f1_macro": 0.9559,
+          "roc_auc": 0.9887,
+          "confusion_matrix": [
+            [
+              105,
+              3
+            ],
+            [
+              8,
+              138
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

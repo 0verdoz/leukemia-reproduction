@@ -1,0 +1,251 @@
+{
+  "data": {
+    "file": "merged.csv (ICGC ALL-US, via the authors' repo)",
+    "rows": 1267,
+    "target": "tumour_confirmed (column 18)",
+    "target_ones": 729,
+    "target_zeros": 538
+  },
+  "split": {
+    "train": 633,
+    "val": 317,
+    "test": 317
+  },
+  "majority_baseline_test_accuracy": 0.5741,
+  "runs": {
+    "fnn_clean": {
+      "n_test": 317,
+      "accuracy": 0.9748,
+      "precision_0": 0.9568,
+      "recall_0": 0.9852,
+      "f1_0": 0.9708,
+      "precision_1": 0.9888,
+      "recall_1": 0.967,
+      "f1_1": 0.9778,
+      "f1_macro": 0.9743,
+      "roc_auc": 0.998,
+      "confusion_matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          6,
+          176
+        ]
+      ],
+      "description": "FNN 12-8-1, sigmoid output, BCE, early stopping",
+      "loss": "binary_crossentropy",
+      "epochs_run": 192,
+      "valid": true
+    },
+    "rnn_clean": {
+      "n_test": 317,
+      "accuracy": 0.9748,
+      "precision_0": 0.9504,
+      "recall_0": 0.9926,
+      "f1_0": 0.971,
+      "precision_1": 0.9943,
+      "recall_1": 0.9615,
+      "f1_1": 0.9777,
+      "f1_macro": 0.9743,
+      "roc_auc": 0.998,
+      "confusion_matrix": [
+        [
+          134,
+          1
+        ],
+        [
+          7,
+          175
+        ]
+      ],
+      "description": "RNN 4x50 + dropout 0.2, sigmoid output, BCE, early stopping",
+      "loss": "binary_crossentropy",
+      "epochs_run": 50,
+      "valid": true
+    },
+    "fnn_literal_relu_mean": {
+      "n_test": 317,
+      "accuracy": 0.9779,
+      "precision_0": 0.9638,
+      "recall_0": 0.9852,
+      "f1_0": 0.9744,
+      "precision_1": 0.9888,
+      "recall_1": 0.9725,
+      "f1_1": 0.9806,
+      "f1_macro": 0.9775,
+      "roc_auc": 0.9929,
+      "confusion_matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          5,
+          177
+        ]
+      ],
+      "description": "FNN as written: relu output, mean_squared_error, no early stopping",
+      "loss": "mean_squared_error",
+      "epochs_run": 200,
+      "valid": true
+    },
+    "fnn_literal_relu_binary": {
+      "n_test": 317,
+      "accuracy": 0.9716,
+      "precision_0": 0.9565,
+      "recall_0": 0.9778,
+      "f1_0": 0.967,
+      "precision_1": 0.9832,
+      "recall_1": 0.967,
+      "f1_1": 0.9751,
+      "f1_macro": 0.9711,
+      "roc_auc": 0.9977,
+      "confusion_matrix": [
+        [
+          132,
+          3
+        ],
+        [
+          6,
+          176
+        ]
+      ],
+      "description": "FNN as written: relu output, binary_crossentropy, no early stopping",
+      "loss": "binary_crossentropy",
+      "epochs_run": 200,
+      "valid": true
+    },
+    "fnn_literal_softmax_mean": {
+      "n_test": 317,
+      "accuracy": 0.5741,
+      "precision_0": 0.0,
+      "recall_0": 0.0,
+      "f1_0": 0.0,
+      "precision_1": 0.5741,
+      "recall_1": 1.0,
+      "f1_1": 0.7295,
+      "f1_macro": 0.3647,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          135
+        ],
+        [
+          0,
+          182
+        ]
+      ],
+      "description": "FNN as written: softmax output, mean_squared_error, no early stopping",
+      "loss": "mean_squared_error",
+      "epochs_run": 200,
+      "valid": true
+    },
+    "fnn_literal_softmax_binary": {
+      "n_test": 317,
+      "accuracy": 0.5741,
+      "precision_0": 0.0,
+      "recall_0": 0.0,
+      "f1_0": 0.0,
+      "precision_1": 0.5741,
+      "recall_1": 1.0,
+      "f1_1": 0.7295,
+      "f1_macro": 0.3647,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          0,
+          135
+        ],
+        [
+          0,
+          182
+        ]
+      ],
+      "description": "FNN as written: softmax output, binary_crossentropy, no early stopping",
+      "loss": "binary_crossentropy",
+      "epochs_run": 200,
+      "valid": true
+    },
+    "rnn_literal_mean": {
+      "n_test": 317,
+      "accuracy": 0.9779,
+      "precision_0": 0.9638,
+      "recall_0": 0.9852,
+      "f1_0": 0.9744,
+      "precision_1": 0.9888,
+      "recall_1": 0.9725,
+      "f1_1": 0.9806,
+      "f1_macro": 0.9775,
+      "roc_auc": 0.9972,
+      "confusion_matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          5,
+          177
+        ]
+      ],
+      "description": "RNN as written: linear output, mean_squared_error, 100 epochs",
+      "loss": "mean_squared_error",
+      "epochs_run": 100,
+      "valid": true
+    },
+    "rnn_literal_binary": {
+      "n_test": 317,
+      "accuracy": 0.9558,
+      "precision_0": 1.0,
+      "recall_0": 0.8963,
+      "f1_0": 0.9453,
+      "precision_1": 0.9286,
+      "recall_1": 1.0,
+      "f1_1": 0.963,
+      "f1_macro": 0.9541,
+      "roc_auc": 0.9969,
+      "confusion_matrix": [
+        [
+          121,
+          14
+        ],
+        [
+          0,
+          182
+        ]
+      ],
+      "description": "RNN as written: linear output, binary_crossentropy, 200 epochs",
+      "loss": "binary_crossentropy",
+      "epochs_run": 200,
+      "valid": true
+    },
+    "fnn_leakage_demo_INVALID": {
+      "n_test": 1267,
+      "accuracy": 0.9803,
+      "precision_0": 0.9655,
+      "recall_0": 0.9888,
+      "f1_0": 0.977,
+      "precision_1": 0.9916,
+      "recall_1": 0.9739,
+      "f1_1": 0.9827,
+      "f1_macro": 0.9799,
+      "roc_auc": 0.9986,
+      "confusion_matrix": [
+        [
+          532,
+          6
+        ],
+        [
+          19,
+          710
+        ]
+      ],
+      "description": "INVALID: trained and evaluated on the same full data (deep.py's first fit/evaluate)",
+      "loss": "binary_crossentropy",
+      "epochs_run": 200,
+      "valid": false
+    }
+  }
+}
