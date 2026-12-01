@@ -1,5 +1,25 @@
 # A clean reproduction of Abbasi et al. (2024) — NOT a leukaemia predictor
 
+## Before anything: omics and multi-omics
+
+**Omics** is the study of the individual biological molecular
+phenotypes — one layer of the body's molecules at a time: the genome
+(DNA), the transcriptome (RNA), the proteome (proteins), and so on.
+
+**Multi-omics** is the study of the entire molecular phenotypes as a
+whole — all the layers together, instead of one layer on its own.
+
+Think of a farmer. To grow a crop — to plant a seed — he considers
+several factors: the sun, water, oxygen, whether the seed is viable,
+and others. Now instead of the farmer considering all the factors, he
+only pays attention to the sun — which in the long run would not
+suffice. That is the reason for the entire multi-omics approach: look
+at all the factors together, not just one.
+
+This paper claims to do exactly that for leukaemia: an integrated
+multi-omics technique for leukaemia prediction. The rest of this README
+checks that claim against the data the paper actually used.
+
 **Read this first: this repository does not predict leukaemia, and neither
 does the paper it reproduces.** Every one of the 1,267 donors in the data
 already has acute lymphoblastic leukaemia (ICD-10 C91.0). There are no
@@ -7,8 +27,13 @@ healthy controls anywhere in the data, so a leukaemia yes/no classifier
 cannot be trained or evaluated from it. What the models in this repo
 actually predict — and what the paper's models actually predicted — is
 **`tumour_confirmed`**, a specimen field (729 yes / 538 no) that the paper
-never names anywhere in its text. This repo states that up front because
-the paper does not.
+never names anywhere in its text. It is a flag on the specimen saying
+whether it is a confirmed tumour specimen — it is not a diagnosis of
+whether the patient has a tumour, because every donor here already has
+leukaemia. And the flag is almost decided by two neighbouring specimen
+fields that the models also get as inputs (see the Data section), which
+is a large part of why the accuracy looks so high. This repo states all
+of that up front because the paper does not.
 
 What this repo is: a from-scratch, clean rerun of the machine learning
 and deep learning experiments in Abbasi et al. (2024), reporting the real
@@ -58,6 +83,13 @@ x 31 columns. Target: column 18 = `tumour_confirmed` (729 ones, 538
 zeros). Features: columns 0–17 (17 features). Zero missing values.
 Three columns are constant (`donor_diagnosis_icd10` — every donor is
 C91.0; `specimen_storage_other`; `chromosome_strand`).
+
+The target sits in the specimen block of the file (columns 11–19), and
+it is almost decided by two fields that are themselves features. Every
+row with `specimen_donor_treatment_type` = 1 (674 rows) is confirmed,
+and every row with `specimen_type` = 1 (235 rows) is not confirmed.
+So the models are largely recovering a curation flag from its
+neighbouring columns — not learning leukaemia biology.
 
 ## Results (measured here, held-out test sets)
 
