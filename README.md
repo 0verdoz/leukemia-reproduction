@@ -1,20 +1,28 @@
-# A clean reproduction of Abbasi et al. (2024) — NOT a leukaemia predictor
+# A clean reproduction of Abbasi et al. (2024) - NOT a leukaemia predictor
 
 ## Before anything: omics and multi-omics
 
 **Omics** is the study of the individual biological molecular
-phenotypes — one layer of the body's molecules at a time: the genome
+phenotypes - one layer of the body's molecules at a time: the genome
 (DNA), the transcriptome (RNA), the proteome (proteins), and so on.
 
 **Multi-omics** is the study of the entire molecular phenotypes as a
-whole — all the layers together, instead of one layer on its own.
+whole - all the layers together, instead of one layer on its own.
 
-Think of a farmer. To grow a crop — to plant a seed — he considers
+Think of a farmer. To grow a crop - to plant a seed - he considers
 several factors: the sun, water, oxygen, whether the seed is viable,
 and others. Now instead of the farmer considering all the factors, he
-only pays attention to the sun — which in the long run would not
+only pays attention to the sun - which in the long run would not
 suffice. That is the reason for the entire multi-omics approach: look
 at all the factors together, not just one.
+
+Cancer is what happens when cells stop working together. In a healthy
+body, cells work as one system: a cell divides only when it is told
+to, stops when it is told to, and dies when it is damaged. A cancer
+cell breaks those rules: it grows on its own signals, ignores the
+signals that would stop it, and refuses to die when it should. It works
+independently, while the process it came from depends on every cell
+playing its part.
 
 This paper claims to do exactly that for leukaemia: an integrated
 multi-omics technique for leukaemia prediction. The rest of this README
@@ -25,10 +33,10 @@ does the paper it reproduces.** Every one of the 1,267 donors in the data
 already has acute lymphoblastic leukaemia (ICD-10 C91.0). There are no
 healthy controls anywhere in the data, so a leukaemia yes/no classifier
 cannot be trained or evaluated from it. What the models in this repo
-actually predict — and what the paper's models actually predicted — is
+actually predict - and what the paper's models actually predicted - is
 **`tumour_confirmed`**, a specimen field (729 yes / 538 no) that the paper
 never names anywhere in its text. It is a flag on the specimen saying
-whether it is a confirmed tumour specimen — it is not a diagnosis of
+whether it is a confirmed tumour specimen - it is not a diagnosis of
 whether the patient has a tumour, because every donor here already has
 leukaemia. And the flag is almost decided by two neighbouring specimen
 fields that the models also get as inputs (see the Data section), which
@@ -51,7 +59,7 @@ Heliyon 10(3):e25369.
 - DOI: https://doi.org/10.1016/j.heliyon.2024.e25369
 - Authors' code and data:
   https://github.com/EZubedi/Mutli-omics-integration-for-Leukemia-Prediction
-  (note the typo "Mutli" — it is theirs)
+  (note the typo "Mutli" - it is theirs)
 
 Citation (BibTeX):
 
@@ -74,27 +82,27 @@ Citation (BibTeX):
 The paper itself is open access (CC BY 4.0). Its GitHub repository
 contains **no licence file**, so the authors' code and data are not
 redistributed here. The code in this repo is new, written from scratch;
-the data is not included — see "Getting the data" below.
+the data is not included - see "Getting the data" below.
 
 ## Data
 
 ICGC ALL-US, as published in the authors' repo: `merged.csv`, 1,267 rows
 x 31 columns. Target: column 18 = `tumour_confirmed` (729 ones, 538
-zeros). Features: columns 0–17 (17 features). Zero missing values.
-Three columns are constant (`donor_diagnosis_icd10` — every donor is
+zeros). Features: columns 0-17 (17 features). Zero missing values.
+Three columns are constant (`donor_diagnosis_icd10` - every donor is
 C91.0; `specimen_storage_other`; `chromosome_strand`).
 
-The target sits in the specimen block of the file (columns 11–19), and
+The target sits in the specimen block of the file (columns 11-19), and
 it is almost decided by two fields that are themselves features. Every
 row with `specimen_donor_treatment_type` = 1 (674 rows) is confirmed,
 and every row with `specimen_type` = 1 (235 rows) is not confirmed.
 So the models are largely recovering a curation flag from its
-neighbouring columns — not learning leukaemia biology.
+neighbouring columns - not learning leukaemia biology.
 
 ## Results (measured here, held-out test sets)
 
-Full numbers — accuracy, precision, recall, F1 per class, ROC-AUC,
-confusion matrices — in `results/ml_metrics.json` and
+Full numbers - accuracy, precision, recall, F1 per class, ROC-AUC,
+confusion matrices - in `results/ml_metrics.json` and
 `results/dl_metrics.json`.
 
 **Machine learning, clean protocol** (stratified 80/20 split, no SMOTE,
@@ -121,7 +129,7 @@ test n = 317):
 | RNN 4x50 + dropout 0.2, sigmoid, BCE | 97.5% | 0.998 |
 
 The paper's headline claims were GB 97% and RNN 98%. The honest
-numbers land in the same ballpark for most models — but the 100%
+numbers land in the same ballpark for most models - but the 100%
 claims, the Naive Bayes 73%, and the RNN 98% do not reproduce, and the
 headline comparison is beside the point: the task is not leukaemia
 prediction, and the accuracy comes mostly from one near-proxy feature
@@ -134,14 +142,14 @@ Full evidence in [REPORT.md](REPORT.md).
 1. **It does not predict leukaemia.** No healthy controls exist in the
    data. The target is `tumour_confirmed`, never named in the paper.
 2. **"10,095 samples" is wrong twice.** The three files' rows add up to
-   10,094, not 10,095 — and rows are not samples. Real patients: 1,267.
+   10,094, not 10,095 - and rows are not samples. Real patients: 1,267.
 3. **"3-omics" is one genomics project.** Donor + specimen + somatic
    mutation tables from ICGC. No proteomics, transcriptomics or
    metabolomics.
 4. **"100% accuracy" is false.** No honest run reaches 100%; the best
    is a single decision tree at 99.2%.
 5. **Naive Bayes 73% contradicts the paper itself.** Its own confusion
-   matrix says 230/254 = 90.6%; honest reruns give 95–96%. Table 5's
+   matrix says 230/254 = 90.6%; honest reruns give 95-96%. Table 5's
    F1 values also contradict its own precision/recall values, and the
    ROC paragraph disagrees with Table 5 (DT 98% vs 97%, LR 97% vs 96%,
    NB 71% vs 73%).
@@ -154,7 +162,7 @@ Full evidence in [REPORT.md](REPORT.md).
    the features. `deep.py` has absolute Windows paths, trains and
    evaluates on the same full data, and its RNN sections would crash
    (2D input to a layer that needs 3D). The single-unit softmax output
-   always returns 1.0 — which is exactly what the paper's FNN-softmax
+   always returns 1.0 - which is exactly what the paper's FNN-softmax
    57%/59% cells show.
 
 ## Getting the data
@@ -163,7 +171,7 @@ Full evidence in [REPORT.md](REPORT.md).
 git clone https://github.com/EZubedi/Mutli-omics-integration-for-Leukemia-Prediction /tmp/abbasi
 ```
 
-The data file is `merged.csv` in that repo. It stays there — this repo
+The data file is `merged.csv` in that repo. It stays there - this repo
 never copies it in (see the licence note above), and `.gitignore`
 excludes `*.csv` / `*.tsv` / `data/`.
 

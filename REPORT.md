@@ -2,14 +2,14 @@
 
 **Verdict in one paragraph.** The paper's headline numbers are roughly in
 the right ballpark for most models, but the paper does not do what it says
-it does. It does not predict leukaemia — every one of the 1,267 donors
+it does. It does not predict leukaemia - every one of the 1,267 donors
 already has it, and there are no healthy controls. Its models predict
 `tumour_confirmed`, a specimen field the paper never names. Its "10,095
 samples" is the three input files' rows added together (and the sum is
 10,094, not 10,095). Its "100% accuracy" claims are false: no honest run
 of the same models on the same data reaches 100%. Its Naive Bayes result
 (73%) contradicts its own confusion matrix (230/254 = 90.6%) and every
-honest rerun (95–96%). Its SMOTE sizes (1,690 total, 1,436 train) cannot
+honest rerun (95-96%). Its SMOTE sizes (1,690 total, 1,436 train) cannot
 be reproduced from the data. And the published code cannot run as-is: one
 file has a syntax error, the other trains and evaluates on the same data
 and would crash on the RNN sections. The high accuracies are real, but
@@ -33,7 +33,7 @@ sets. The paper's numbers are quoted only as *claims*, clearly labelled.
 - **Environment:** Python 3.12, scikit-learn 1.9.1, imbalanced-learn
   0.14.2, tensorflow-cpu 2.22.0. Seeds fixed at 42. See `requirements.txt`.
 - **Protocols** (`src/train_ml.py`):
-  - **P1 "paper-stated":** SMOTE the whole dataset, then split 85/15 —
+  - **P1 "paper-stated":** SMOTE the whole dataset, then split 85/15 -
     the order Section 3.2 describes. Deliberately leaky (see §4.3).
   - **P2 "code-order":** split 80/20 first (`random_state=42`, no
     stratify, exactly as `ML.py`), SMOTE the training set only. Run
@@ -74,7 +74,7 @@ Reading it:
   are roughly right for LR / RF / DT / GB. That is the boring part.
 - **Naive Bayes does not reproduce at all.** The paper says 73%
   accuracy (precision 68, recall 62, F1 65). Every honest run here
-  gives NB 95–96%. And the paper's own NB confusion matrix (Fig. 10B)
+  gives NB 95-96%. And the paper's own NB confusion matrix (Fig. 10B)
   shows 230/254 correct = 90.6%, not 73% (73% of 254 would be ~185
   correct). Three different numbers for the same model.
 - **The "100% accuracy on imbalanced data" column is false.** Table 5
@@ -103,7 +103,7 @@ Paper Table 6 vs this reproduction (test n = 317). Full metrics:
 | RNN, softmax, BCE | 98 | no such model in the code (see §4.5) |
 
 Clean versions (sigmoid output, BCE, early stopping): **FNN 97.5%
-(ROC-AUC 0.998), RNN 97.5% (ROC-AUC 0.998)** — tied. The paper's
+(ROC-AUC 0.998), RNN 97.5% (ROC-AUC 0.998)** - tied. The paper's
 "RNN outperforms FNN" (98% vs 97%) does not hold up when both are run
 cleanly.
 
@@ -114,14 +114,14 @@ Reading it:
   logit), so it predicts class 1 for every sample: accuracy exactly
   the majority rate, 57.4% on this test split, ROC-AUC 0.50, recall 1.0
   for class 1 and 0.0 for class 0. The paper's own Table 6 reports 57%
-  and 59% for those two cells — the paper's numbers are consistent
+  and 59% for those two cells - the paper's numbers are consistent
   with its own bug, not with learning. Keras itself warns about this
   when the code runs.
 - **The RNN numbers cannot have come from the published code.** The
   RNN sections feed 2D input `(633, 17)` to a `SimpleRNN` layer that
   requires 3D input; the code never reshapes it, so it raises a
   `ValueError` at the first `fit`. The closest literal runs (linear
-  output, as written) give 97.8% (MSE) and 95.6% (BCE) — the same
+  output, as written) give 97.8% (MSE) and 95.6% (BCE) - the same
   ballpark as the paper, but not its numbers, and the headline "RNN
   98%" (softmax BCE) has no corresponding model in the code at all:
   the RNN output layer is `Dense(1)` with no activation in every
@@ -139,14 +139,14 @@ Reading it:
 All 1,267 donors have acute lymphoblastic leukaemia (ICD-10 C91.0).
 There is not one healthy control in the data, so a leukaemia yes/no
 classifier cannot be trained or evaluated from it. The models predict
-`tumour_confirmed` — whether a specimen's tumour status was confirmed
-— a field the paper never names anywhere in its text. The abstract,
+`tumour_confirmed` - whether a specimen's tumour status was confirmed
+- a field the paper never names anywhere in its text. The abstract,
 title and conclusions all say "leukemia prediction".
 
 ### 4.2 "10,095 samples"
 Section 3.3 and the comparison table claim 10,095 samples "after
 selecting the most relevant features". The three input files have
-1,267 + 5,983 + 2,844 = **10,094** rows — and rows are not samples:
+1,267 + 5,983 + 2,844 = **10,094** rows - and rows are not samples:
 the same 1,267 donors appear across the three files. The real number
 of patients is 1,267. The count is wrong by one and wrong in kind.
 
@@ -157,7 +157,7 @@ were assigned to testing". Measured: standard SMOTE balancing the full
 dataset gives 729 + 729 = **1,458** rows; SMOTE on the 80/20 training
 split (as the code does) gives **1,146** training rows. No standard
 application of SMOTE to this data gives 1,690 or 1,436. Also, the
-paper's stated order — SMOTE first, split second — is leakage:
+paper's stated order - SMOTE first, split second - is leakage:
 synthetic test points are interpolations of training points. The code
 does the opposite order (split, then SMOTE on train only), so the paper
 and its code disagree with each other as well as with the numbers.
@@ -165,7 +165,7 @@ and its code disagree with each other as well as with the numbers.
 ### 4.4 The "100%" and Naive Bayes numbers
 See §2. Four models at 100% accuracy on imbalanced data; no honest run
 reaches 100%. NB at 73% in Table 5, 90.6% in its own confusion matrix,
-95–96% in every honest rerun. Table 5's F1 values contradict its own
+95-96% in every honest rerun. Table 5's F1 values contradict its own
 precision/recall values. The ROC paragraph disagrees with Table 5 too:
 DT 98% vs 97%, LR 97% vs 96%, NB 71% vs 73%.
 
@@ -186,7 +186,7 @@ as motivation.
 ### 4.7 Preprocessing claims that do not match the data
 Section 3.2 says features with a missing score "more than 50% and less
 than 20% were excluded" and only features "more than 20% and less than
-50%" missing were included — a self-contradictory sentence. In fact
+50%" missing were included - a self-contradictory sentence. In fact
 `merged.csv` has **zero** missing values in any column, so the KNN
 imputation the paper describes is a no-op. Table 3 says the Donor file
 has 10 features; `merged.csv` carries 11 donor columns.
@@ -205,8 +205,8 @@ keeping near-zero features, purely because its correlation is negative.
 
 `specimen_donor_treatment_type` correlates **r = 0.916** with the
 target. It nearly determines `tumour_confirmed` on its own. That is
-why every model, honest or not, scores 95–99%: the task is nearly
-trivially solvable from one field. Clinically this is unsurprising —
+why every model, honest or not, scores 95-99%: the task is nearly
+trivially solvable from one field. Clinically this is unsurprising -
 whether a tumour was confirmed tracks whether the patient received
 tumour treatment. It says nothing about leukaemia prediction and
 nothing about multi-omics. Any model trained on this data is mostly
@@ -221,12 +221,12 @@ everything else is |r| < 0.08, and two features are constant.)
 - **Syntax error:** `def fun(y_pred)` is missing its colon, so the file
   cannot run as-is.
 - **Scales the target:** `StandardScaler().fit_transform(data)` is
-  applied to the whole dataframe *including* the target column — then
+  applied to the whole dataframe *including* the target column - then
   the scaled data is never used for the models (`x` comes from the raw
   `data`), so the scaling is pure theatre.
 - **No stratification** in `train_test_split` (`stratify=None`).
 - **ROC-AUC computed on hard predictions**
-  (`roc_auc_score(y_test, model.predict(X_test))`) — AUC on binary
+  (`roc_auc_score(y_test, model.predict(X_test))`) - AUC on binary
   predictions is just balanced accuracy, not a ROC curve.
 - **`fun()` regex hack:** predictions are parsed back out of their
   string form with a regular expression instead of being used directly.
@@ -235,10 +235,10 @@ everything else is |r| < 0.08, and two features are constant.)
 
 ### deep.py
 - **Absolute Windows path:** `pd.read_csv('C:/python39/Multi-omic/ML
-  Technique/merged.csv')` — cannot run on any other machine.
+  Technique/merged.csv')` - cannot run on any other machine.
 - **Trains and evaluates on the same data:** every variant starts with
   `model.fit(X, Y, ...)` then `model.evaluate(X, Y)` on the full data,
-  and only afterwards fits on the training split — so the reported test
+  and only afterwards fits on the training split - so the reported test
   accuracy comes from a model that has already seen the test data.
 - **The model is fit three times in a row** on the same object (full
   data, then train, then train again with validation), and the
@@ -262,7 +262,7 @@ everything else is |r| < 0.08, and two features are constant.)
   lists an `exp_array` file that does not exist; one-hot encodes
   columns and then concatenates the one-hots *with the original
   columns*; `LabelEncoder` instantiated but unused. This script cannot
-  produce `merged.csv` as written — the merged file's provenance is
+  produce `merged.csv` as written - the merged file's provenance is
   undocumented.
 
 ## 7. Limitations of this reproduction
@@ -271,7 +271,7 @@ everything else is |r| < 0.08, and two features are constant.)
   accuracies move by ~1 point across protocols, so treat the second
   decimal as noise.
 - Default model hyperparameters, as in the original code. No tuning
-  was attempted — the point is to check the paper's claims, not to
+  was attempted - the point is to check the paper's claims, not to
   maximise accuracy.
 - The paper's exact split for ML is unrecoverable (its SMOTE sizes do
   not reproduce), so P1 reproduces its *stated procedure*, not its
