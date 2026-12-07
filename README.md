@@ -1,6 +1,10 @@
-# A clean reproduction of Abbasi et al. (2024) - NOT a leukaemia predictor
+# A clean reproduction of Abbasi et al. (2024)
+## A machine learning and deep learning-based integrated multi-omits technique for Leukemia prediction.
 
-## Before anything: omics and multi-omics
+NOTE: THIS IS NOT a leukemia predictor
+
+
+## Before anything: What is termed as omics and multi-omics??
 
 **Omics** is the study of the individual biological molecular
 phenotypes - one layer of the body's molecules at a time: the genome
@@ -9,10 +13,11 @@ phenotypes - one layer of the body's molecules at a time: the genome
 **Multi-omics** is the study of the entire molecular phenotypes as a
 whole - all the layers together, instead of one layer on its own.
 
-Think of a farmer. To grow a crop - to plant a seed - he considers
+One analogy I use the most is this:
+Think of a farmer. To grow a crop, to plant a seed, he considers
 several factors: the sun, water, oxygen, whether the seed is viable,
 and others. Now instead of the farmer considering all the factors, he
-only pays attention to the sun - which in the long run would not
+only pays attention to the sun, which in the long run would not
 suffice. That is the reason for the entire multi-omics approach: look
 at all the factors together, not just one.
 
