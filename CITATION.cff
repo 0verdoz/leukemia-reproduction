@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A clean reproduction of Abbasi et al. (2024)"
+abstract: "Independent reproduction of Abbasi et al. (2024) multi-omics leukaemia prediction, reporting corrected results."
+authors:
+  - family-names: "William"
+    given-names: "Michel"
+repository-code: "https://github.com/0verdoz/leukemia-reproduction"
+license: MIT
