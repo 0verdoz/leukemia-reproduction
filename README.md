@@ -218,4 +218,4 @@ LICENSE         MIT, for the new code in this repo only
 ## License
 
 The code in this repository is available under the MIT License (see LICENSE). The original Abbasi et al. (2024) data and code are not covered by this license and remain under their original authors' terms.
-
+ The Abbasi et al. (2024) paper itself is published under CC BY 4.0.
