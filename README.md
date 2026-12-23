@@ -215,8 +215,7 @@ requirements.txt
 LICENSE         MIT, for the new code in this repo only
 ```
 
-## Licence
+## License
 
-MIT, for the new code in this repository only. It does not cover the
-paper (CC BY 4.0) or the authors' data and code, which are not included
-here.
+The code in this repository is available under the MIT License (see LICENSE). The original Abbasi et al. (2024) data and code are not covered by this license and remain under their original authors' terms.
+
